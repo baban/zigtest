@@ -11,7 +11,7 @@ pub fn main() !void{
 
   std.debug.print("sort start!\n", .{});
   // std.debug.print("{any}", .{ arr.len });
-  qsort(&arr, 0, arr.len - 1, 0);
+  qsort(&arr, 0, arr.len - 1);
 
   std.debug.print("sort finish!\n", .{});
   for(arr) |i| {
@@ -45,16 +45,13 @@ fn partition(arr: [] u32, left: u32, right: u32) u32 {
   return pivotPt;
 }
 
-fn qsort(arr: [] u32, left: u32, right: u32, depth: u32) void {
+fn qsort(arr: [] u32, left: u32, right: u32) void {
   if(left >= right){
-    return;
-  }
-  if(depth > 100){
     return;
   }
 
   const pivot = partition(arr, left, right);
 
-  qsort(arr, left, pivot - 1, depth + 1);
-  qsort(arr, pivot + 1, right, depth + 1);
+  qsort(arr, left, pivot - 1);
+  qsort(arr, pivot + 1, right);
 }
